@@ -1,15 +1,15 @@
 /* 
  * 
- * FLV ¸ñÊ½·ÖÎöÆ÷
+ * FLV æ ¼å¼åˆ†æå™¨
  * FLV Format Analysis
  *
- * À×Ïöæè Lei Xiaohua
+ * é›·éœ„éª… Lei Xiaohua
  * leixiaohua1020@126.com
- * ÖĞ¹ú´«Ã½´óÑ§/Êı×ÖµçÊÓ¼¼Êõ
+ * ä¸­å›½ä¼ åª’å¤§å­¦/æ•°å­—ç”µè§†æŠ€æœ¯
  * Communication University of China / Digital TV Technology
  * http://blog.csdn.net/leixiaohua1020
  * 
- * FLV·â×°¸ñÊ½·ÖÎö¹¤¾ß
+ * FLVå°è£…æ ¼å¼åˆ†æå·¥å…·
  * FLV Container Format Analysis Tools
  * 
  * 
@@ -24,20 +24,20 @@
 #endif
 
 
-// ÓÃÓÚÓ¦ÓÃ³ÌĞò¡°¹ØÓÚ¡±²Ëµ¥ÏîµÄ CAboutDlg ¶Ô»°¿ò
+// CAboutDlg dialog for the application's About menu item
 
 class CAboutDlg : public CDialogEx
 {
 public:
 	CAboutDlg();
 
-// ¶Ô»°¿òÊı¾İ
+// Dialog data
 	enum { IDD = IDD_ABOUTBOX };
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
 
-// ÊµÏÖ
+// Implementation
 protected:
 	DECLARE_MESSAGE_MAP()
 public:
@@ -58,7 +58,7 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CSpecialFFLVDlg ¶Ô»°¿ò
+// CSpecialFFLVDlg dialog
 
 
 
@@ -94,15 +94,15 @@ BEGIN_MESSAGE_MAP(CSpecialFFLVDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CSpecialFFLVDlg ÏûÏ¢´¦Àí³ÌĞò
+// CSpecialFFLVDlg message handlers
 
 BOOL CSpecialFFLVDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// ½«¡°¹ØÓÚ...¡±²Ëµ¥ÏîÌí¼Óµ½ÏµÍ³²Ëµ¥ÖĞ¡£
+	// Add the "About..." menu item to the system menu.
 
-	// IDM_ABOUTBOX ±ØĞëÔÚÏµÍ³ÃüÁî·¶Î§ÄÚ¡£
+	// IDM_ABOUTBOX must be in the system command range.
 	ASSERT((IDM_ABOUTBOX & 0xFFF0) == IDM_ABOUTBOX);
 	ASSERT(IDM_ABOUTBOX < 0xF000);
 
@@ -119,10 +119,10 @@ BOOL CSpecialFFLVDlg::OnInitDialog()
 			pSysMenu->AppendMenu(MF_STRING, IDM_ABOUTBOX, strAboutMenu);
 		}
 	}
-	//ÕûĞĞÑ¡Ôñ£»ÓĞ±í¸ñÏß£»±íÍ·£»µ¥»÷¼¤»î
+	// Full-row selection; grid lines; header; activate on single click
 	DWORD dwExStyle=LVS_EX_FULLROWSELECT|LVS_EX_GRIDLINES|LVS_EX_HEADERDRAGDROP|LVS_EX_ONECLICKACTIVATE;
-	//±¨±í·ç¸ñ£»µ¥ĞĞÑ¡Ôñ£»¸ßÁÁÏÔÊ¾Ñ¡ÔñĞĞ
-	//ÊÓÆµ
+	// Report style; single selection; highlight the selected row
+	// Video
 	
 
 	m_fflvtaglist.ModifyStyle(0,LVS_SINGLESEL|LVS_REPORT|LVS_SHOWSELALWAYS);
@@ -142,12 +142,12 @@ BOOL CSpecialFFLVDlg::OnInitDialog()
 	m_fflvtaglist.InsertColumn(5,text,LVCFMT_CENTER,150,0);
 
 
-	//Propertylist³õÊ¼»¯------------------------
+	// Property list initialization------------------------
 	m_fflvbasicinfo.EnableHeaderCtrl(FALSE);
 	m_fflvbasicinfo.EnableDescriptionArea();
 	m_fflvbasicinfo.SetVSDotNetLook();
 	m_fflvbasicinfo.MarkModifiedProperties();
-	//°ÑµÚÒ»ÁĞµ÷Õû¿íÒ»Ğ©-----------------------
+	// Make the first column wider-----------------------
 	HDITEM item; 
 	item.cxy=90; 
 	item.mask=HDI_WIDTH; 
@@ -163,18 +163,18 @@ BOOL CSpecialFFLVDlg::OnInitDialog()
 		NULL,
 		_T("FLV Files (*.flv)|*.flv|All Files (*.*)|*.*||")
 		);
-	// ÉèÖÃ´Ë¶Ô»°¿òµÄÍ¼±ê¡£µ±Ó¦ÓÃ³ÌĞòÖ÷´°¿Ú²»ÊÇ¶Ô»°¿òÊ±£¬¿ò¼Ü½«×Ô¶¯
-	//  Ö´ĞĞ´Ë²Ù×÷
-	SetIcon(m_hIcon, TRUE);			// ÉèÖÃ´óÍ¼±ê
-	SetIcon(m_hIcon, FALSE);		// ÉèÖÃĞ¡Í¼±ê
+	// Set the icon for this dialog. The framework does this automatically
+	//  when the application main window is not a dialog
+	SetIcon(m_hIcon, TRUE);			// Set large icon
+	SetIcon(m_hIcon, FALSE);		// Set small icon
 
-	// TODO: ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯´úÂë
+	// TODO: Add extra initialization code here
 	m_fflvlang.InsertString(0,_T("Chinese"));
 	m_fflvlang.InsertString(1,_T("English"));
 
 	//_CrtSetBreakAlloc(822);
 
-	return TRUE;  // ³ı·Ç½«½¹µãÉèÖÃµ½¿Ø¼ş£¬·ñÔò·µ»Ø TRUE
+	return TRUE;  // Return TRUE unless you set the focus to a control
 }
 
 void CSpecialFFLVDlg::OnSysCommand(UINT nID, LPARAM lParam)
@@ -190,19 +190,19 @@ void CSpecialFFLVDlg::OnSysCommand(UINT nID, LPARAM lParam)
 	}
 }
 
-// Èç¹ûÏò¶Ô»°¿òÌí¼Ó×îĞ¡»¯°´Å¥£¬ÔòĞèÒªÏÂÃæµÄ´úÂë
-//  À´»æÖÆ¸ÃÍ¼±ê¡£¶ÔÓÚÊ¹ÓÃÎÄµµ/ÊÓÍ¼Ä£ĞÍµÄ MFC Ó¦ÓÃ³ÌĞò£¬
-//  Õâ½«ÓÉ¿ò¼Ü×Ô¶¯Íê³É¡£
+// The following code is required to draw the icon if a minimize
+// button is added to the dialog. For MFC applications that use
+// the document/view model, the framework does this automatically.
 
 void CSpecialFFLVDlg::OnPaint()
 {
 	if (IsIconic())
 	{
-		CPaintDC dc(this); // ÓÃÓÚ»æÖÆµÄÉè±¸ÉÏÏÂÎÄ
+		CPaintDC dc(this); // Device context used for painting
 
 		SendMessage(WM_ICONERASEBKGND, reinterpret_cast<WPARAM>(dc.GetSafeHdc()), 0);
 
-		// Ê¹Í¼±êÔÚ¹¤×÷Çø¾ØĞÎÖĞ¾ÓÖĞ
+		// Center the icon in the client rectangle
 		int cxIcon = GetSystemMetrics(SM_CXICON);
 		int cyIcon = GetSystemMetrics(SM_CYICON);
 		CRect rect;
@@ -210,19 +210,19 @@ void CSpecialFFLVDlg::OnPaint()
 		int x = (rect.Width() - cxIcon + 1) / 2;
 		int y = (rect.Height() - cyIcon + 1) / 2;
 
-		// »æÖÆÍ¼±ê
+		// Draw the icon
 		dc.DrawIcon(x, y, m_hIcon);
 	}
 	else
 	{
 		CDialogEx::OnPaint();
 	}
-	//»­¶Ô»°¿ò²»Ó¦¸ÃÌí¼Óµ½OnInitDialogÖĞ£¬·ñÔòÃ»ÓĞĞ§¹û
+	// Do not add dialog painting to OnInitDialog, or it will have no effect
 
 }
 
-//µ±ÓÃ»§ÍÏ¶¯×îĞ¡»¯´°¿ÚÊ±ÏµÍ³µ÷ÓÃ´Ëº¯ÊıÈ¡µÃ¹â±ê
-//ÏÔÊ¾¡£
+// Called by the system to obtain the cursor shown
+// when the user drags the minimize window.
 HCURSOR CSpecialFFLVDlg::OnQueryDragIcon()
 {
 	return static_cast<HCURSOR>(m_hIcon);
@@ -248,10 +248,10 @@ void CSpecialFFLVDlg::OnBnClickedFFlvInputurlOpen()
 
 	ShowBInfo();
 }
-//Ìí¼ÓÒ»Ìõ¼ÇÂ¼
-//Ã¿¸ö×Ö¶ÎµÄº¬Òå£ºÀàĞÍ£¬Êı¾İ´óĞ¡£¬Ê±¼ä´Á£¬streamid£¬dataµÄµÚÒ»¸ö×Ö½Ú
+// Add a record
+// Meaning of each field: type, data size, timestamp, streamid, first byte of data
 int CSpecialFFLVDlg::AppendTLInfo(int type,int datasize,int timestamp,int streamid,char data_f_b){
-	//Èç¹ûÑ¡ÔñÁË¡°×î¶àÊä³ö5000Ìõ¡±£¬ÅĞ¶ÏÊÇ·ñ³¬¹ı5000Ìõ
+	// If "Limit to 5000 items" is selected, check whether the limit is exceeded
 	if(m_fflvtaglistmaxnum.GetCheck()==1&&tl_index>5000){
 		return 0;
 	}
@@ -356,15 +356,15 @@ int CSpecialFFLVDlg::AppendTLInfo(int type,int datasize,int timestamp,int stream
 	temp_datasize.Format(_T("%d"),datasize);
 	temp_timestamp.Format(_T("%d"),timestamp);
 	temp_streamid.Format(_T("%d"),streamid);
-	//»ñÈ¡µ±Ç°¼ÇÂ¼ÌõÊı
+	// Get the current record count
 	nIndex=m_fflvtaglist.GetItemCount();
-	//¡°ĞĞ¡±Êı¾İ½á¹¹
+	// "Row" data structure
 	LV_ITEM lvitem;
 	lvitem.mask=LVIF_TEXT;
 	lvitem.iItem=nIndex;
 	lvitem.iSubItem=0;
-	//×¢£ºvframe_index²»¿ÉÒÔÖ±½Ó¸³Öµ£¡
-	//Îñ±ØÊ¹ÓÃf_indexÖ´ĞĞFormat!ÔÙ¸³Öµ£¡
+	// Note: vframe_index cannot be assigned directly!
+	// Use f_index to execute Format, then assign the result!
 	lvitem.pszText=temp_index.GetBuffer();
 	//------------------------
 	m_fflvtaglist.InsertItem(&lvitem);
@@ -395,7 +395,7 @@ void CSpecialFFLVDlg::SystemClear(){
 	m_fflvtaglist.DeleteAllItems();
 	tl_index=0;
 }
-//ListCtrl¼ÓÑÕÉ«
+// Add colors to the ListCtrl
 void CSpecialFFLVDlg::OnCustomdrawMyList ( NMHDR* pNMHDR, LRESULT* pResult )
 {
 	//This code based on Michael Dunn's excellent article on
@@ -434,18 +434,18 @@ void CSpecialFFLVDlg::OnCustomdrawMyList ( NMHDR* pNMHDR, LRESULT* pResult )
 
 		if(strTemp.Compare(text_video)==0){
 			clrNewTextColor = RGB(0,0,0);		//Set the text 
-			clrNewBkColor = RGB(0,255,255);		//ÇàÉ«
+			clrNewBkColor = RGB(0,255,255);		// Cyan
 		}
 		else if(strTemp.Compare(text_audio)==0){
 			clrNewTextColor = RGB(0,0,0);		//text 
-			clrNewBkColor = RGB(255,255,0);		//»ÆÉ«
+			clrNewBkColor = RGB(255,255,0);		// Yellow
 		}
 		else if(strTemp.Compare(text_script)==0){
 			clrNewTextColor = RGB(0,0,0);		//text
-			clrNewBkColor = RGB(255,153,0);		//¿§·ÈÉ«
+			clrNewBkColor = RGB(255,153,0);		// Brown
 		}else{
 			clrNewTextColor = RGB(0,0,0);		//text
-			clrNewBkColor = RGB(255,255,255);			//°×É«
+			clrNewBkColor = RGB(255,255,255);			// White
 		}
 
 		pLVCD->clrText = clrNewTextColor;
@@ -468,36 +468,36 @@ void CSpecialFFLVDlg::OnBnClickedFFlvAbout()
 
 void CSpecialFFLVDlg::OnDropFiles(HDROP hDropInfo)
 {
-	// TODO: ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
+	// TODO: Add message handler code and/or default calls here
 	CDialogEx::OnDropFiles(hDropInfo);
 	LPTSTR pFilePathName =(LPTSTR)malloc(MAX_URL_LENGTH);
-	::DragQueryFile(hDropInfo, 0, pFilePathName,MAX_URL_LENGTH);  // »ñÈ¡ÍÏ·ÅÎÄ¼şµÄÍêÕûÎÄ¼şÃû£¬×î¹Ø¼ü£¡
+	::DragQueryFile(hDropInfo, 0, pFilePathName,MAX_URL_LENGTH);  // Get the complete dropped file name; this is the key!
 	m_fflvinputurl.SetWindowText(pFilePathName);
-	::DragFinish(hDropInfo);   // ×¢ÒâÕâ¸ö²»ÄÜÉÙ£¬ËüÓÃÓÚÊÍ·ÅWindows Îª´¦ÀíÎÄ¼şÍÏ·Å¶ø·ÖÅäµÄÄÚ´æ
+	::DragFinish(hDropInfo);   // This must not be omitted; it releases memory allocated by Windows for file drag-and-drop
 	free(pFilePathName);
 }
 
 
 void CSpecialFFLVDlg::OnSelchangeFFlvLang()
 {
-	//ÅäÖÃÎÄ¼şÂ·¾¶
+	// Configuration file path
 	char conf_path[300]={0};
-	//»ñµÃexe¾ø¶ÔÂ·¾¶
+	// Get the absolute path of the executable
 	GetModuleFileNameA(NULL,(LPSTR)conf_path,300);//
-	//»ñµÃexeÎÄ¼Ò¼ĞÂ·¾¶
+	// Get the executable folder path
 	strrchr( conf_path, '\\')[0]= '\0';//
 	//_getcwd(realpath,MYSQL_S_LENGTH);
 	printf("%s",conf_path);
 	strcat(conf_path,"\\configure.ini");
-	//Ğ´ÈëÅäÖÃÎÄ¼ş
+	// Write to the configuration file
 	switch(m_fflvlang.GetCurSel()){
 	case 0:WritePrivateProfileStringA("Settings","language","Chinese",conf_path);break;
 	case 1:WritePrivateProfileStringA("Settings","language","English",conf_path);break;
 	default:break;
 	}
-	//ÖØÆôÈí¼ş
+	// Restart the software
 	char exe_path[300]={0};
-	//»ñµÃexe¾ø¶ÔÂ·¾¶
+	// Get the absolute path of the executable
 	GetModuleFileNameA(NULL,(LPSTR)exe_path,300);
 	ShellExecuteA( NULL,"open",exe_path,NULL,NULL,SW_SHOWNORMAL);
 	OnCancel();
@@ -508,7 +508,7 @@ void CSpecialFFLVDlg::OnSelchangeFFlvLang()
 //{
 //	CDialogEx::OnDestroy();
 //
-//	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
+//	// TODO: Add message handler code here
 //}
 
 
@@ -517,5 +517,5 @@ void CSpecialFFLVDlg::OnDestroy()
 
 	CDialogEx::OnDestroy();
 
-	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
+	// TODO: Add message handler code here
 }

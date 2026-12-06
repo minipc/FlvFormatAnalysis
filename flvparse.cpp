@@ -1,15 +1,15 @@
 /* 
  * 
- * FLV ¸ñÊ½·ÖÎöÆ÷
+ * FLV æ ¼å¼åˆ†æå™¨
  * FLV Format Analysis
  *
- * À×Ïöæè Lei Xiaohua
+ * é›·éœ„éª… Lei Xiaohua
  * leixiaohua1020@126.com
- * ÖĞ¹ú´«Ã½´óÑ§/Êı×ÖµçÊÓ¼¼Êõ
+ * ä¸­å›½ä¼ åª’å¤§å­¦/æ•°å­—ç”µè§†æŠ€æœ¯
  * Communication University of China / Digital TV Technology
  * http://blog.csdn.net/leixiaohua1020
  * 
- * FLV·â×°¸ñÊ½·ÖÎö¹¤¾ß
+ * FLVå°è£…æ ¼å¼åˆ†æå·¥å…·
  * FLV Container Format Analysis Tools
  * 
  * 
@@ -139,7 +139,7 @@ void flvparse(LPVOID lparam,char *in_file){
 		fread((void *)&tagheader,sizeof(TAG_HEADER),1,ifh);
 
 
-		//Êä³öTagĞÅÏ¢-----------------------
+		// Output Tag information-----------------------
 		int temp_datasize=tagheader.DataSize[0]*65536+tagheader.DataSize[1]*256+tagheader.DataSize[2];
 		int temp_timestamp=tagheader.Timestamp[0]*65536+tagheader.Timestamp[1]*256+tagheader.Timestamp[2];
 
@@ -156,7 +156,7 @@ void flvparse(LPVOID lparam,char *in_file){
 		switch (ptag) {
 
 			case TAG_TYPE_AUDIO: { //we only process like this if we are separating audio into an mp3 file
-				//»¹ĞèÒª»ñÈ¡TagDataµÄµÚÒ»¸ö×Ö½Ú---------------------------------
+				// Also get the first byte of TagData---------------------------------
 				char tagdata_first_byte=fgetc(ifh);
 				dlg->AppendTLInfo(tagheader.TagType,temp_datasize,temp_timestamp,tagheader.Reserved,tagdata_first_byte);
 
@@ -167,7 +167,7 @@ void flvparse(LPVOID lparam,char *in_file){
 				
 
 				int data_size=reverse_bytes((byte *)&tagheader.DataSize, sizeof(tagheader.DataSize))-1;
-				//¾ö¶¨ÊÇ·ñÊä³ö
+				// Decide whether to output
 				if(output_audio){
 				//dump the audio data to the output file
 					for (int i=0; i<data_size; i++)
@@ -179,11 +179,11 @@ void flvparse(LPVOID lparam,char *in_file){
 				break;
 			}
 			case TAG_TYPE_VIDEO:{
-				//»¹ĞèÒª»ñÈ¡TagDataµÄµÚÒ»¸ö×Ö½Ú---------------------------------
+				// Also get the first byte of TagData---------------------------------
 
 				char tagdata_first_byte=fgetc(ifh);
 				dlg->AppendTLInfo(tagheader.TagType,temp_datasize,temp_timestamp,tagheader.Reserved,tagdata_first_byte);
-				//µ¹»ØÈ¥£¬²»Ó°ÏìÏÂÃæµÄ²Ù×÷
+				// Rewind; this does not affect subsequent operations
 				fseek(ifh, -1, SEEK_CUR);
 				//if the output file hasn't been opened, open it.
 				if (vfh == NULL) {
@@ -212,7 +212,7 @@ void flvparse(LPVOID lparam,char *in_file){
 					
 					
 				int data_size=reverse_bytes((byte *)&tagheader.DataSize, sizeof(tagheader.DataSize))+4;
-				//¾ö¶¨ÊÇ·ñÊä³ö
+				// Decide whether to output
 				if(output_video){
 				//dump the video data to the output file, including the previoustagsize field
 					//TagHeader

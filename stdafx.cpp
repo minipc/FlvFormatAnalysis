@@ -1,7 +1,7 @@
 
-// stdafx.cpp : 只包括标准包含文件的源文件
-// SpecialFFLV.pch 将作为预编译头
-// stdafx.obj 将包含预编译类型信息
+// stdafx.cpp : source file that includes only standard include files
+// SpecialFFLV.pch will be the precompiled header
+// stdafx.obj will contain precompiled type information
 
 #include "stdafx.h"
 

@@ -1,15 +1,15 @@
 /* 
  * 
- * FLV ¸ñÊ½·ÖÎöÆ÷
+ * FLV æ ¼å¼åˆ†æå™¨
  * FLV Format Analysis
  *
- * À×Ïöæè Lei Xiaohua
+ * é›·éœ„éª… Lei Xiaohua
  * leixiaohua1020@126.com
- * ÖĞ¹ú´«Ã½´óÑ§/Êı×ÖµçÊÓ¼¼Êõ
+ * ä¸­å›½ä¼ åª’å¤§å­¦/æ•°å­—ç”µè§†æŠ€æœ¯
  * Communication University of China / Digital TV Technology
  * http://blog.csdn.net/leixiaohua1020
  * 
- * FLV·â×°¸ñÊ½·ÖÎö¹¤¾ß
+ * FLVå°è£…æ ¼å¼åˆ†æå·¥å…·
  * FLV Container Format Analysis Tools
  * 
  * 

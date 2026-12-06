@@ -1,15 +1,15 @@
 /* 
  * 
- * FLV 格式分析器
+ * FLV Format Analyzer
  * FLV Format Analysis
  *
- * 雷霄骅 Lei Xiaohua
+ * Lei Xiaohua
  * leixiaohua1020@126.com
- * 中国传媒大学/数字电视技术
+ * Communication University of China / Digital TV Technology
  * Communication University of China / Digital TV Technology
  * http://blog.csdn.net/leixiaohua1020
  * 
- * FLV封装格式分析工具
+ * FLV Container Format Analysis Tool
  * FLV Container Format Analysis Tools
  * 
  * 
@@ -21,25 +21,25 @@
 #include "stdafx.h"
 #include "flvparse.h"
 
-// CSpecialFFLVDlg 对话框
+// CSpecialFFLVDlg dialog
 class CSpecialFFLVDlg : public CDialogEx
 {
-// 构造
+// Construction
 public:
-	CSpecialFFLVDlg(CWnd* pParent = NULL);	// 标准构造函数
+	CSpecialFFLVDlg(CWnd* pParent = NULL);	// Standard constructor
 
-// 对话框数据
+// Dialog data
 	enum { IDD = IDD_SPECIAL_F_FLV };
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV 支持
+	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV support
 
 
-// 实现
+// Implementation
 protected:
 	HICON m_hIcon;
 
-	// 生成的消息映射函数
+	// Generated message map functions
 	virtual BOOL OnInitDialog();
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
 	afx_msg void OnPaint();
@@ -65,7 +65,7 @@ public:
 	afx_msg void OnBnClickedFFlvAbout();
 	//-------
 	afx_msg void OnDropFiles(HDROP hDropInfo);
-	//专门用于加载字符串
+	// Used specifically to load strings
 	CString text;
 	CComboBox m_fflvlang;
 	afx_msg void OnSelchangeFFlvLang();

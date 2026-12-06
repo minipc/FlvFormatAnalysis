@@ -1,15 +1,15 @@
 /* 
  * 
- * FLV ¸ñÊ½·ÖÎöÆ÷
+ * FLV æ ¼å¼åˆ†æå™¨
  * FLV Format Analysis
  *
- * À×Ïöæè Lei Xiaohua
+ * é›·éœ„éª… Lei Xiaohua
  * leixiaohua1020@126.com
- * ÖĞ¹ú´«Ã½´óÑ§/Êı×ÖµçÊÓ¼¼Êõ
+ * ä¸­å›½ä¼ åª’å¤§å­¦/æ•°å­—ç”µè§†æŠ€æœ¯
  * Communication University of China / Digital TV Technology
  * http://blog.csdn.net/leixiaohua1020
  * 
- * FLV·â×°¸ñÊ½·ÖÎö¹¤¾ß
+ * FLVå°è£…æ ¼å¼åˆ†æå·¥å…·
  * FLV Container Format Analysis Tools
  * 
  * 
@@ -17,14 +17,14 @@
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "ÔÚ°üº¬´ËÎÄ¼şÖ®Ç°°üº¬¡°stdafx.h¡±ÒÔÉú³É PCH ÎÄ¼ş"
+	#error "Include \"stdafx.h\" before this file to generate the PCH file"
 #endif
 
-#include "resource.h"		// Ö÷·ûºÅ
+#include "resource.h"		// Main symbols
 
 
 // CSpecialFFLVApp:
-// ÓĞ¹Ø´ËÀàµÄÊµÏÖ£¬Çë²ÎÔÄ SpecialFFLV.cpp
+// For the implementation of this class, see SpecialFFLV.cpp
 //
 
 class CSpecialFFLVApp : public CWinApp
@@ -32,11 +32,11 @@ class CSpecialFFLVApp : public CWinApp
 public:
 	CSpecialFFLVApp();
 
-// ÖØĞ´
+// Overrides
 public:
 	virtual BOOL InitInstance();
 	void LoadLaguage();
-// ÊµÏÖ
+// Implementation
 
 	DECLARE_MESSAGE_MAP()
 };
