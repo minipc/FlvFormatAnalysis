@@ -12,5 +12,5 @@ http://blog.csdn.net/leixiaohua1020
 FLV封装格式分析工具  
 FLV Container Format Analysis Tool  
 
-[Original development blog article: ](https://blog.csdn.net/leixiaohua1020/article/details/17934487)  
+Original development blog article: https://blog.csdn.net/leixiaohua1020/article/details/17934487  
 
